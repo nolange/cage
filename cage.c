@@ -55,6 +55,7 @@
 
 #include "idle_inhibit_v1.h"
 #include "output.h"
+#include "sd_notify.h"
 #include "seat.h"
 #include "server.h"
 #include "view.h"
@@ -600,6 +601,8 @@ main(int argc, char *argv[])
 		ret = 1;
 		goto end;
 	}
+
+	systemd_send_ready_single();
 
 	if (!wlr_backend_start(server.backend)) {
 		wlr_log(WLR_ERROR, "Unable to start the wlroots backend");
